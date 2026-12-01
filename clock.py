@@ -206,7 +206,7 @@ def weatherupdate():
         weather_error_count = 0
         print(f"Weather updated: {current_temp}{unit_pref}")
 
-    except (urllib.error.URLError, urllib.error.HTTPError, KeyError, json.JSONDecodeError) as e:
+    except (urllib.error.URLError, KeyError, json.JSONDecodeError, OSError) as e:
         weather_error_count += 1
         print(f"Weather update error ({weather_error_count}/{weather_error_threshold}): {e}")
 
@@ -327,10 +327,10 @@ if __name__ == "__main__":
                 first_run = False
 
             # Get updated weather info
-            if show_weather == "yes" and flag_getweather and weather_ok():
+            if show_weather == "yes" and flag_getweather:
                 weatherupdate()
-                display.fill(0)
-                displayweather()
+                if weather_ok():
+                    displayweather()
             else:
                 displaytime()
 
